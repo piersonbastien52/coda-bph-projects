@@ -1,0 +1,92 @@
+<?php
+require_once "inc/page.inc.php";
+require_once "inc/database.inc.php";
+require_once "inc/utils.inc.php";
+require_once "inc/components.inc.php";
+
+
+
+$db = null;
+try {
+    $db = new DatabaseManager(
+        "mysql:host=mysql;dbname=lowify;charset=utf8mb4",
+        "lowify",
+        "lowifypassword"
+    );
+
+} catch (PDOException $e) {
+    handleError("Impossible de se connecter à la base de données");
+}
+
+
+$artistId = validateIntInput($_GET["id"] ?? null);
+
+if (true === is_null($artistId)) {
+    handleError("L'identifiant de l'artiste est invalide");
+}
+
+// récupération de l'artite
+$artists = [];
+try {
+    $artists = $db->executeQuery(<<<SQL
+    SELECT *
+    FROM artist
+    WHERE id = :Id
+    SQL, ["Id" => $artistId]);
+} catch (PDOException $e) {
+    handleError($e->getMessage());
+}
+
+if (1 !== count($artists)) {
+    handleError("Artiste introuvable");
+}
+$artist = $artists[0];
+
+$song = [];
+try {
+    $song = $db->executeQuery(<<<SQL
+    SELECT song.id, song.name, song.duration, song.note, album.cover
+    FROM song
+    INNER JOIN album ON album.id  = song.album_id
+    WHERE song.artist_id = :Id
+    ORDER BY song.note DESC
+    SQL, ["Id" => $artistId]);
+} catch (PDOException $e) {
+    handleError("Impossible de récupérer les chansons de l'artiste");
+}
+
+
+$albums = [];
+try {
+    $albums = $db->executeQuery(<<<SQL
+    SELECT album.id, album.name, album.cover
+    FROM album
+    WHERE album.artist_id = :Id
+    ORDER BY release_date DESC
+    SQL, ["Id" => $artistId]);
+} catch (PDOException $e) {
+    handleError("Impossible de récupérer les albums de l'artiste");
+}
+
+
+$artistList = "";
+foreach ($artists as $artist) {
+    $name = $artist["name"];
+    $artistList .= renderArtistCard($artist);
+}
+
+
+$html = <<<HTML
+<div class="container mt-2">
+    <h1> 
+        Artistes         
+    </h1>
+    $artistList
+</div>
+HTML;
+
+echo new HTMLPage("Lowify - Artistes")
+    ->setupBootstrap()
+    ->setupNavigationTransition()
+    ->addContent($html)
+    ->render();
