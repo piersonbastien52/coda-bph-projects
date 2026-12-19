@@ -4,7 +4,7 @@ require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
 
-
+session_start();
 
 $db = null;
 try {
@@ -50,6 +50,7 @@ try {
     INNER JOIN album ON album.id  = song.album_id
     WHERE song.artist_id = :Id
     ORDER BY song.note DESC
+    LIMIT 5
     SQL, ["Id" => $artistId]);
 } catch (PDOException $e) {
     handleError("Impossible de récupérer les chansons de l'artiste");
@@ -59,7 +60,7 @@ try {
 $albums = [];
 try {
     $albums = $db->executeQuery(<<<SQL
-    SELECT album.id, album.name, album.cover
+    SELECT album.id, album.name, album.cover, album.release_date
     FROM album
     WHERE album.artist_id = :Id
     ORDER BY release_date DESC
@@ -68,7 +69,6 @@ try {
     handleError("Impossible de récupérer les albums de l'artiste");
 }
 
-
 $artistList = "";
 foreach ($artists as $artist) {
     $name = $artist["name"];
@@ -76,12 +76,26 @@ foreach ($artists as $artist) {
 }
 
 
+$songList = "";
+foreach ($song as $songs) {
+    $name = $songs["name"];
+    $note = $songs["note"];
+    $songList .= renderSongCard($songs);
+}
+
+$albumList = "";
+foreach ($albums as $album) {
+    $albumList .= renderAlbumCard($album);
+}
+
 $html = <<<HTML
 <div class="container mt-2">
     <h1> 
         Artistes         
     </h1>
     $artistList
+    $songList
+    $albumList
 </div>
 HTML;
 
