@@ -1,6 +1,6 @@
 <?php
 /**
- * Summary of handleError
+ * function de gestion des erreurs
  * @param string $message
  * 
  */
@@ -12,12 +12,19 @@ function handleError(string $message): void
 }
 
 /**
- * Summary of validateIntInput
+ * vérifie et nettoie l'input d'un ID
+ * 
  * @param mixed $input
+ * 
  * @return int|null
  */
 function validateIntInput(mixed $input): null|int
 {
+    // on vérifie de l'input n'est pas un tableau
+
+    if (!is_int($input) && !is_string($input)) {
+        return null;
+    }
     //on nettoie l'input 
     $sanitized = htmlspecialchars($input ?? "");
 
@@ -28,27 +35,43 @@ function validateIntInput(mixed $input): null|int
     return $validatedInt !== false ? (int) $validatedInt : null;
 }
 
-function formaterListeners($listeners): string
+/**
+ * fonction de formatage des chiffre 1000 -> 1k et 1 000 000 -> 1M
+ * 
+ * @param int $listeners 
+ * 
+ * @return string
+ * 
+ */
+
+function formaterListeners(int $listeners): string
 {
 
-    if ($listeners >= 1000 && $listeners < 1000000) {
-        $listeners = $listeners / 1000;
-        $listeners = round($listeners, 1);
-
-        $listeners .= "k";
-        return $listeners;
-    }
     if ($listeners >= 1000000) {
-        $listeners = $listeners / 1000000;
-        $listeners = round($listeners, 1);
-        $listeners .= "M";
-        return $listeners;
+        return round($listeners / 1000000, 1) . "M";
     }
+
+    if ($listeners >= 1000) {
+        $milliers = round($listeners / 1000, 1);
+
+        if ($milliers >= 1000) {
+            return round($listeners / 1000000, 1) . "M";
+        }
+
+        return $milliers . "k";
+    }
+
     return (string) $listeners;
 }
 
 
-
+/**
+ * fonction qui permet de formater la durée passant de 260 s à 4:20
+ * 
+ * @param mixed $duration
+ * 
+ * @return string
+ */
 function formaterDuree($duration): string
 {
     $minutes = intdiv($duration, 60);
@@ -57,10 +80,16 @@ function formaterDuree($duration): string
 }
 
 
-
+/**
+ * formatage bnde l'année de sortie -> YYYY-MM-dd 00:00:00 -> YYYY
+ * 
+ * @param string $release_date
+ * 
+ * @return string
+ */
 function formaterAnneeSortie(string $release_date): string
 {
-    if ($release_date === '' || $release_date === null) {
+    if ($release_date === null || $release_date === '') {
         return "";
 
     }

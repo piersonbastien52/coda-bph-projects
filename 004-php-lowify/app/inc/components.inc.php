@@ -31,19 +31,17 @@ function renderSongCard(array $songData): string
     $songNote = htmlspecialchars($songData["note"]);
     $cover = htmlspecialchars($songData["cover"]);
     return <<<HTML
-    <div>
-        <img src="$cover" alt="cover" />
         <div>
             $songName 
             $songDuration 
             $songNote
         </div> 
-    </div>
     HTML;
 }
 
 function renderAlbumCard(array $albumData): string
 {
+    $albumId = htmlspecialchars($albumData["id"]);
     $name = htmlspecialchars($albumData["name"]);
     $cover = htmlspecialchars($albumData["cover"]);
     $sortie = htmlspecialchars(formaterAnneeSortie($albumData["release_date"]));
@@ -51,7 +49,9 @@ function renderAlbumCard(array $albumData): string
     <div>
         <img src="$cover" alt="cover" />
         <div>
+            <a href = "album.php?id=$albumId">
             $name
+            </a>
             $sortie
         </div> 
     </div>

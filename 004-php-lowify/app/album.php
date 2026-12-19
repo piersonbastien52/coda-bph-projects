@@ -4,7 +4,6 @@ require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
 
-session_start();
 
 $db = null;
 try {
@@ -65,9 +64,8 @@ try {
     $song = $db->executeQuery(<<<SQL
     SELECT song.id, song.name, song.duration, song.note, album.cover
     FROM song
-    INNER JOIN album ON album.id  = song.album_id
-    WHERE song.album_id = :Id
-    ORDER BY song.id ASC
+    WHERE album_id = :Id
+    ORDER BY id ASC
     SQL, ["Id" => $albumId]);
 } catch (PDOException $e) {
     handleError("Impossible de récupérer les titres de l'album");

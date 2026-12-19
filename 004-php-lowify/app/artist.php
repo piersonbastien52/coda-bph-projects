@@ -4,7 +4,6 @@ require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
 
-session_start();
 
 $db = null;
 try {
@@ -34,7 +33,7 @@ try {
     WHERE id = :Id
     SQL, ["Id" => $artistId]);
 } catch (PDOException $e) {
-    handleError($e->getMessage());
+    handleError("Impossible de récuperer les informations de l'artiste");
 }
 
 if (1 !== count($artists)) {
@@ -88,10 +87,12 @@ foreach ($albums as $album) {
     $albumList .= renderAlbumCard($album);
 }
 
+$artistName = $artist["name"];
+
 $html = <<<HTML
 <div class="container mt-2">
     <h1> 
-        Artistes         
+        Artiste         
     </h1>
     $artistList
     $songList

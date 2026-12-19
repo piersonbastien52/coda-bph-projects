@@ -4,7 +4,6 @@ require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
 
-session_start();
 
 
 $db = null;
@@ -16,7 +15,7 @@ try {
     );
 
 } catch (PDOException $e) {
-    handleError($e->getMessage());
+    handleError("Impossible de se connecter à la base de données");
 }
 
 $artists = [];
@@ -26,7 +25,7 @@ try {
     FROM artist
     SQL);
 } catch (PDOException $e) {
-    handleError($e->getMessage());
+    handleError("Impossible de récupérer les artistes");
 }
 
 $artistList = "";
