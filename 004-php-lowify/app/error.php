@@ -12,8 +12,8 @@ $errorMessage = <<<HTML
         <strong>
             $message 
         </strong>
-        <a href ="artists.php"> 
-            Retour à la liste des artistes
+        <a href ="index.php"> 
+            Retour à l'accueil
         </a>
     </div> 
 HTML;

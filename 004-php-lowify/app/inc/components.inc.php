@@ -81,8 +81,6 @@ foreach ($songData as $songsData) {
     </div>
     HTML; 
 }
-    
-
     return <<<HTML
     <div>
         $albumName
@@ -96,4 +94,69 @@ foreach ($songData as $songsData) {
         $songList
 </div>
 HTML; 
+}
+
+
+function topTrending(array $artistData){
+
+    $artistId = htmlspecialchars($artistData["id"]);
+    $artistName = htmlspecialchars($artistData["name"]);
+    $artistCover = htmlspecialchars($artistData["cover"]);
+    $artistListeners = htmlspecialchars(formaterListeners($artistData["monthly_listeners"]));
+
+    return <<<HTML
+    <div> 
+            <img src="$artistCover" alt="cover" />
+        <div>
+            <a href = "artist.php?id=$artistId">
+                $artistName
+            </a>
+            $artistListeners
+        </div>
+            <a href = "artists.php">
+                Tous les artistes
+            </a>
+    </div>
+    HTML;
+}
+
+function topRelease(array $albumData){
+
+    $albumId = htmlspecialchars($albumData["id"]);
+    $albumName = htmlspecialchars($albumData["name"]);
+    $albumCover = htmlspecialchars($albumData["cover"]);
+    $albumRelease = htmlspecialchars($albumData["release_date"]);
+
+    return <<<HTML
+    <div> 
+            <img src="$albumCover" alt="cover" />
+        <div>
+            <a href = "album.php?id=$albumId">
+                $albumName
+            </a>
+            $albumRelease 
+        </div>
+    </div>
+    HTML;
+}
+
+
+function topAlbums(array $albumData){
+
+    $albumId = htmlspecialchars($albumData["id"]);
+    $albumName = htmlspecialchars($albumData["name"]);
+    $albumCover = htmlspecialchars($albumData["cover"]);
+    $albumMoyenne = htmlspecialchars($albumData["moyenne"]);
+
+    return <<<HTML
+    <div> 
+            <img src="$albumCover" alt="cover" />
+        <div>
+            <a href = "album.php?id=$albumId">
+                $albumName
+            </a>
+            $albumMoyenne
+        </div>
+    </div>
+    HTML;
 }
