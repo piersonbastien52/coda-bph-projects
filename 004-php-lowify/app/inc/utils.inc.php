@@ -89,7 +89,7 @@ function formaterDuree($duration): string
  */
 function formaterAnneeSortie(string $release_date): string
 {
-    if ($release_date === null || $release_date === '') {
+    if ($release_date === '') {
         return "";
 
     }

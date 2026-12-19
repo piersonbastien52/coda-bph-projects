@@ -62,7 +62,7 @@ $artist = $artists[0];
 $song = [];
 try {
     $song = $db->executeQuery(<<<SQL
-    SELECT song.id, song.name, song.duration, song.note, album.cover
+    SELECT song.id, song.name, song.duration, song.note
     FROM song
     WHERE album_id = :Id
     ORDER BY id ASC
@@ -73,20 +73,17 @@ try {
 
 
 
-$artistList = "";
-foreach ($albums as $album) {
-    $name = $album["name"];
-    $albumList .= renderAlbumList($album, $artists, $song);
-}
+$albumList = "";
+$albumList .= renderAlbumList($album, $artist, $song);
+
 
 
 $html = <<<HTML
 <div class="container mt-2">
     <h1> 
-        Albums        
+        Album
     </h1>
     $albumList
-    
 </div>
 HTML;
 
