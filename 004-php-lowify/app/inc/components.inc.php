@@ -26,17 +26,17 @@ function renderArtistCard(array $artistData): string
 
 function renderSongCard(array $songData): string
 {
-    $title = htmlspecialchars($songData["name"]);
-    $durée = htmlspecialchars(formaterDuree($songData["duration"]));
-    $note = htmlspecialchars($songData["note"]);
+    $songName = htmlspecialchars($songData["name"]);
+    $songDuration = htmlspecialchars(formaterDuree($songData["duration"]));
+    $songNote = htmlspecialchars($songData["note"]);
     $cover = htmlspecialchars($songData["cover"]);
     return <<<HTML
     <div>
         <img src="$cover" alt="cover" />
         <div>
-            $title 
-            $durée 
-            $note
+            $songName 
+            $songDuration 
+            $songNote
         </div> 
     </div>
     HTML;
@@ -56,4 +56,32 @@ function renderAlbumCard(array $albumData): string
         </div> 
     </div>
     HTML;
+}
+
+function renderAlbumList(array $albumData, array $artistData, array $songData): string
+{
+    $artistId = htmlspecialchars($artistData["id"]);
+    $artistName = htmlspecialchars($artistData["name"]);
+    $albumName = htmlspecialchars($albumData["name"]);
+    $albumCover = htmlspecialchars($albumData["cover"]);
+    $releaseDate = htmlspecialchars($albumData["release_date"]);
+    $songName = htmlspecialchars($songData["name"]);
+    $songDuration = htmlspecialchars(formaterDuree($songData["duration"]));
+    $songNote = htmlspecialchars($songData["note"]);
+
+    return <<<HTML
+    <div>
+        $albumName
+        <a href = "artist.php?id=$artistId">
+            $artistName
+        </a>
+        <div> 
+            <img src="$albumCover" alt="cover" />
+        </div>
+        $releaseDate
+        $songName
+        $songDuration
+        $songNote
+</div>
+HTML; 
 }

@@ -76,28 +76,19 @@ try {
 
 
 $artistList = "";
-foreach ($artists as $artist) {
-    $name = $artist["name"];
-    $artistList .= renderArtistCard($artist);
-}
-
-
-$songList = "";
-foreach ($song as $songs) {
-    $name = $songs["name"];
-    $note = $songs["note"];
-    $songList .= renderSongCard($songs);
+foreach ($albums as $album) {
+    $name = $album["name"];
+    $albumList .= renderAlbumList($album, $artists, $song);
 }
 
 
 $html = <<<HTML
 <div class="container mt-2">
     <h1> 
-        Artistes         
+        Albums        
     </h1>
-    $artistList
-    $songList
     $albumList
+    
 </div>
 HTML;
 
