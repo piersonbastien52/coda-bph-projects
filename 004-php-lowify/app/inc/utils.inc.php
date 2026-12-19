@@ -6,7 +6,8 @@
  */
 function handleError(string $message): void
 {
-    echo $message;
+    $messageError =urlencode($message);
+    header("Location: error.php?message=$messageError");
     exit;
 }
 
@@ -45,6 +46,7 @@ function formaterListeners($listeners): string
     }
     return (string) $listeners;
 }
+
 
 
 function formaterDuree($duration): string

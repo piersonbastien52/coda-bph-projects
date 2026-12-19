@@ -22,7 +22,7 @@ try {
 $artistId = validateIntInput($_GET["id"] ?? null);
 
 if (true === is_null($artistId)) {
-    handleError("L'identifiant de l'artiste est invalide");
+    handleError("Artiste introuvable");
 }
 
 // récupération de l'artite
@@ -40,7 +40,6 @@ try {
 if (1 !== count($artists)) {
     handleError("Artiste introuvable");
 }
-$artist = $artists[0];
 
 $song = [];
 try {
@@ -56,7 +55,6 @@ try {
     handleError("Impossible de récupérer les chansons de l'artiste");
 }
 
-
 $albums = [];
 try {
     $albums = $db->executeQuery(<<<SQL
@@ -68,6 +66,8 @@ try {
 } catch (PDOException $e) {
     handleError("Impossible de récupérer les albums de l'artiste");
 }
+
+$artist = $artists[0];
 
 $artistList = "";
 foreach ($artists as $artist) {

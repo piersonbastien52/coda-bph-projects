@@ -3,17 +3,21 @@
 require_once "inc/page.inc.php";
 
 
-$errorArtistId = htmlspecialchars($_GET["message"]);
+$message= htmlspecialchars($_GET["message"] ?? "");
+if ($message === ''){
+$message = 'Une erreur est survenue';
+}
 $errorMessage = <<<HTML
     <div>
         <strong>
-            $errorArtistId
+            $message 
         </strong>
-        <a href ="/artists.php"> 
-            retour à la page d'accueil
+        <a href ="artists.php"> 
+            Retour à la liste des artistes
         </a>
     </div> 
 HTML;
+
 
 
 echo new HTMLPage("Lowify - Error")
