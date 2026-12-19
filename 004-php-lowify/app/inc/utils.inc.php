@@ -2,7 +2,7 @@
 /**
  * Summary of handleError
  * @param string $message
- * @return never
+ * 
  */
 function handleError(string $message): void
 {

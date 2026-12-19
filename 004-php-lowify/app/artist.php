@@ -99,7 +99,7 @@ $html = <<<HTML
 </div>
 HTML;
 
-echo new HTMLPage("Lowify - Artistes")
+echo new HTMLPage("Lowify - Artiste")
     ->setupBootstrap()
     ->setupNavigationTransition()
     ->addContent($html)
