@@ -1,4 +1,7 @@
 <?php
+
+session_start();
+
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
@@ -13,7 +16,6 @@ try {
         "lowify",
         "lowifypassword"
     ); 
-
 } catch (PDOException $e) {
     handleError("Impossible de se connecter à la base de données");
 }

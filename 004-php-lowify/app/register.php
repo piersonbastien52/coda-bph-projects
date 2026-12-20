@@ -1,4 +1,7 @@
 <?php
+
+session_start();
+
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
@@ -15,6 +18,7 @@ try {
 } catch (PDOException $e) {
     handleError("Impossible de se connecter à la base de données");
 }
+
 $errorLogin = [];
 $email = "";
 $password = "";
@@ -49,7 +53,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $validEmail = filter_var($email, FILTER_VALIDATE_EMAIL);
-$errorLogin[] = validatePassword($password);
+if (
+    $_SERVER["REQUEST_METHOD"] === "POST"
+    && is_string($password)
+    && $password !== ""
+) {
+foreach (validatePassword($password) as $passwordError) {
+        $errorLogin[] = $passwordError;
+}
+}
 
 //verification de l'exitance d'un compte à partir de l'adresse email
 if ($_SERVER["REQUEST_METHOD"] === "POST" && $validEmail) {
@@ -106,7 +118,7 @@ if (count($errorLogin) > 0) {
 
 $emailStore = htmlspecialchars($email);
 // formulaire d'inscription
-$inscriptionfrom = <<<HTML
+$inscriptionForm = <<<HTML
 <form action="register.php" method="POST">
     <label for="email">E-mail:</label>
     <input type="email" id="email" name="email" value="$emailStore" placeholder="Saisissez votre email">
@@ -127,7 +139,7 @@ $html = <<<HTML
     <strong> 
         $errors 
     </strong>
-    $inscriptionfrom
+    $inscriptionForm
 </div>
 HTML;
 

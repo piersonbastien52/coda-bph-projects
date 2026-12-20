@@ -1,6 +1,9 @@
 <?php
+
+session_start(); 
+
 /**
- * Fonction de mlise en page de la page d'un artiste
+ * Fonction de mise en page de la page d'un artiste
  * 
  * @param array $artistData
  * @return string

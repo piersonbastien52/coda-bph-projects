@@ -1,6 +1,7 @@
 <?php
 /**
  * function de gestion des erreurs
+
  * @param string $message
  * 
  */
@@ -21,6 +22,7 @@ function handleError(string $message): void
 function validateIntInput(mixed $input): null|int
 {
     // on vérifie de l'input n'est pas un tableau
+
 
     if (!is_int($input) && !is_string($input)) {
         return null;
