@@ -1,5 +1,10 @@
 <?php
-
+/**
+ * Fonction de mlise en page de la page d'un artiste
+ * 
+ * @param array $artistData
+ * @return string
+ */
 function renderArtistCard(array $artistData): string
 {
     $id = htmlspecialchars($artistData["id"]);
@@ -24,6 +29,14 @@ function renderArtistCard(array $artistData): string
     HTML;
 }
 
+/**
+ * function de mise en page des musique d'un artiste
+ * 
+ * @param array $songData
+ * 
+ * @return string
+ */
+
 function renderSongCard(array $songData): string
 {
     $songName = htmlspecialchars($songData["name"]);
@@ -41,6 +54,15 @@ function renderSongCard(array $songData): string
     </div>
     HTML;
 }
+
+/**
+ * function de mise en page des albums d'un artiste
+ * 
+ * @param array $albumData
+ * 
+ * @return string  
+ * 
+ */
 
 function renderAlbumCard(array $albumData): string
 {
@@ -61,6 +83,15 @@ function renderAlbumCard(array $albumData): string
     HTML;
 }
 
+/**
+ *  function de mise en page des albums de la page album
+ * 
+ * @param array $albumData
+ * @param array $artistData
+ * @param array $songData
+ * 
+ * @return string
+ */
 function renderAlbumList(array $albumData, array $artistData, array $songData): string
 {
     $artistId = htmlspecialchars($artistData["id"]);
@@ -96,8 +127,15 @@ foreach ($songData as $songsData) {
 HTML; 
 }
 
+/**
+ * fonction qui retourne en html les 5 artists avce le plus d'auditeurs 
+ * 
+ * @param array $artistData
+ * 
+ * @return string 
+ */
 
-function topTrending(array $artistData){
+function topTrending(array $artistData): string{
 
     $artistId = htmlspecialchars($artistData["id"]);
     $artistName = htmlspecialchars($artistData["name"]);
@@ -120,7 +158,15 @@ function topTrending(array $artistData){
     HTML;
 }
 
-function topRelease(array $albumData){
+/**
+ * fonction qui retourne en html les sorties d'albums
+ * 
+ * @param array $albumData
+ * 
+ * @return string 
+ */
+
+function topRelease(array $albumData):string {
 
     $albumId = htmlspecialchars($albumData["id"]);
     $albumName = htmlspecialchars($albumData["name"]);
@@ -132,7 +178,7 @@ function topRelease(array $albumData){
             <img src="$albumCover" alt="cover" />
         <div>
             <a href = "album.php?id=$albumId">
-                $albumName
+                $albumName musiques 
             </a>
             $albumRelease 
         </div>
@@ -140,8 +186,15 @@ function topRelease(array $albumData){
     HTML;
 }
 
+/**
+ * fonction qui retourne en html les albums avec le plus d'auditeurs 
+ * 
+ * @param array $albumData
+ * 
+ * @return string 
+ */
 
-function topAlbums(array $albumData){
+function topAlbums(array $albumData):string {
 
     $albumId = htmlspecialchars($albumData["id"]);
     $albumName = htmlspecialchars($albumData["name"]);
@@ -156,6 +209,90 @@ function topAlbums(array $albumData){
                 $albumName
             </a>
             $albumMoyenne
+        </div>
+    </div>
+    HTML;
+}
+
+/**
+ * function de mise en page de la recherche artiste
+ * 
+ * @param array $artistData
+ * 
+ * @return string
+ */
+function RenderSearchArtistCard(array $artistData):string{
+    $artistId = htmlspecialchars($artistData["id"]);
+    $artistName = htmlspecialchars($artistData["name"]);
+    $artistCover = htmlspecialchars($artistData["cover"]);
+
+    return <<<HTML
+    <div> 
+        <img src = "$artistCover" alt = "cover"/>
+        <div> 
+            <a href = "artist.php?id=$artistId">
+                $artistName
+            </a>
+        </div>
+    </div>
+    HTML;
+}
+
+/**
+ * function de mise en page de rechercher album
+ * 
+ * @param array $albumData
+ * 
+ * @return string
+ */
+function RenderSearchAlbumCard (array $albumData):string{
+
+$albumId = htmlspecialchars($albumData["id"]);
+$albumName = htmlspecialchars($albumData["album_name"]);
+$albumCover = htmlspecialchars($albumData["cover"]);
+$albumRelease = htmlspecialchars(formaterAnneeSortie($albumData["release_date"]));
+$artistId = htmlspecialchars($albumData["artist_id"]);
+$artistName = htmlspecialchars($albumData["artist_name"]);
+
+return <<<HTML
+    <div>
+        <img src="$albumCover" alt="cover" />
+        <div>
+            <a href="album.php?id=$albumId">$albumName</a>
+            <span>$albumRelease</span>
+            <a href="artist.php?id=$artistId">$artistName</a>
+        </div>
+    </div>
+    HTML;
+}
+
+/**
+ * fonction de mise en page de recherche musique
+ * 
+ * @param array $songData
+ * 
+ * @return string
+ */
+function renderSearchSongCard(array $songData): string
+{
+    $songName = htmlspecialchars($songData["song_name"]);
+    $songDuration = htmlspecialchars(formaterDuree($songData["duration"]));
+    $songNote = htmlspecialchars($songData["note"]);
+    $albumId = htmlspecialchars($songData["album_id"]);
+    $albumName = htmlspecialchars($songData["album_name"]);
+    $artistId = htmlspecialchars($songData["artist_id"]);
+    $artistName = htmlspecialchars($songData["artist_name"]);
+
+    return <<<HTML
+    <div>
+        <div>$songName</div>
+        <div>$songDuration</div>
+        <div>$songNote</div>
+        <div>
+            Album : <a href="album.php?id=$albumId">$albumName</a>
+        </div>
+        <div>
+            Artiste : <a href="artist.php?id=$artistId">$artistName</a>
         </div>
     </div>
     HTML;

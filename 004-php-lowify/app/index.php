@@ -58,25 +58,37 @@ try {
     handleError("Impossible de récupérer l'album");
 }
 
+
 $displayTopArtist = "";
 foreach ($artists as $artist) {
-$displayTopArtist .= topTrending($artist);
+    $displayTopArtist .= topTrending($artist);
 }
+
+
 $displayReleaseAlbums = "";
 foreach ($albumsRelease as $album){
-$displayReleaseAlbums .= topRelease($album);
+    $displayReleaseAlbums .= topRelease($album);
 }
 
 $displayTopAlbums = "";
 foreach ($albumsNote as $album){
-$displayTopAlbums .= topAlbums($album);
+    $displayTopAlbums .= topAlbums($album);
 }
 
+
 $html = <<<HTML
-<div class="container mt-2">
+<header>
     <h1> 
         Lowify         
     </h1>
+    <form action = "search.php" method = "get"> 
+        <label for = "query">Rechercher</label>
+        <input type = "search" id = "query" name = "query" placeholder = "Artiste, album ou musique" />
+        <button type = "submit">Rechercher</button>
+    </form>
+</header> 
+<main>
+    
     <h2>
         Top trending
     </h2>
@@ -95,7 +107,7 @@ $html = <<<HTML
         <div>
             $displayTopAlbums
         </div>
-</div>
+</main>
 HTML;
 
 echo new HTMLPage("Lowify - Accueil")
