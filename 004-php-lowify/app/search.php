@@ -25,6 +25,9 @@ if (!is_string ($search) || trim($search) === "") {
     header("Location: index.php");
     exit;
 }
+if (preg_match('/^[\p{L}\p{N} ]+$/u', $search) !== 1) {
+    handleError("La recherche ne doit contenir que des lettres, des chiffres et des espaces");
+}
 $safeSearch = htmlspecialchars($search);
 
 //préparation du motif LIKE

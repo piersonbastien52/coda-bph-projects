@@ -95,3 +95,33 @@ function formaterAnneeSortie(?string $release_date): string
     }
     return substr($release_date, 0, 4);
 }
+
+
+/**
+ * function de vérification de la solidité du mot de passe 
+ * 
+ * @param string $password
+ * 
+ * @return array $errors
+ */
+
+function validatePassword(string $password): array{
+    $errors = [];
+
+    if (iconv_strlen($password) < 12) {
+        $errors[] = "Le mot de passe doit faire au moins 12 caractères";
+    }
+    if (preg_match('/[a-z]/', $password) !== 1)  {
+        $errors[] = "Le mot de passe doit contenir au moins une minuscule"; 
+    }
+    if (preg_match('/[A-Z]/', $password) !== 1) {
+        $errors[] = "Le mot de passe doit contenir au moins une majuscule";
+    }
+    if (preg_match('/[0-9]/', $password) !== 1) {
+        $errors[] = "Ler mot de passe doit contenir au moins un chiffre";
+    }
+    if (preg_match('/[^A-Za-z0-9]/', $password) !== 1) {
+        $errors[] = "Le mot de passe doit contenir au moins un caractère spécial";
+    }
+    return $errors;
+}
