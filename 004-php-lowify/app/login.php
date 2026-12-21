@@ -2,6 +2,11 @@
 
 session_start();
 
+if (isset($_SESSION["user_id"])) {
+    header("Location: index.php");
+    exit();
+}
+
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
@@ -18,27 +23,30 @@ try {
 } catch (PDOException $e) {
     handleError("Impossible de se connecter à la base de données");
 }
+
 $errorLogin = [];
-$isCreated = "";
-$isCreated = $_GET ["registered"] ?? "";
+
 $user = null;
 $loginTrue = "";
 
-if ($isCreated === 1) {
+if (($_GET["registered"] ?? "") === "1") {
     $loginTrue = "Votre compte a été créé, vous pouvez vous connecter";
 }
 
-$logEmail = "";
-$logPassword = "";
-$logEmail =$_POST[$email] ?? "";
-$logPassword = $_POST[$password] ?? "";
+$email = "";
+$password = "";
 
-if (!is_string($logEmail)) {
+// création d'une liste des erreurs  
+$errors = "";
+$email =$_POST["email"] ?? "";
+$password = $_POST["password"] ?? "";
+
+if (!is_string($email)) {
     $errorLogin[] = "l'email rentré est invalide";
 } else {    
-    $validEmail = htmlspecialchars($logEmail);
+    $validEmail = htmlspecialchars($email);
     }
-if (!is_string($logPassword)) {
+if (!is_string($password)) {
     $errorLogin[] = "le mot de passe rentré est inavlide";
 }
 
@@ -55,15 +63,21 @@ try {
     handleError("Impossible de récupérer les informations des comptes");
 }
 
-
-if (password_verify($password, $users["password"]) === false) {
-    $errorLogin[] = "Erreur, mot de passe incorrect.";
-}
-}
+$user = $users[0] ?? null;
 
 if ($user === null || password_verify($password, $user["password"]) === false) {
-    $errorLogin[] = "E-mail ou mot de passe incorrect.";
-} 
+    $errorLogin[] = "E-mail ou mot de passe incorrect";
+} else {
+
+    session_regenerate_id(true);
+    $_SESSION["user_id"] = (int) $user["id"];
+    $_SESSION["user_email"] = $user["email"];
+    
+    header("Location: index.php");
+    exit();
+    }
+}
+
 
 // création d'une liste des erreurs  
 $errors = "";
@@ -82,20 +96,23 @@ $loginForm = <<<HTML
     <input type="email" id="email" name="email" placeholder="Saisissez votre email" value="$validEmail">
     <label for="password">Mot de passe :</label>
     <input type="password" id="password" name="password" placeholder="Saisissez votre mot de passe">
-    <button type="submit" class="btn btn-primary">S'inscrire</button>
+    <button type="submit" class="btn btn-primary">Se connecter</button>
 </form>
 HTML; 
 
 $html = <<<HTML
-<div class="container mt-2">
-    <h1>
+    <h2>
         Connexion
-    </h1>
+    </h2>
     <strong> 
         $errors 
     </strong>
-    $loginForm
-</div>
+    <div>
+        $loginForm
+    </div>
+    <a href = "register.php">
+        Vous n'avez pas de compte ?
+    </a>
 HTML;
 
 echo new HTMLPage("Lowify - Connexion")

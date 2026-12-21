@@ -91,16 +91,17 @@ foreach ($albums as $album) {
 }
 
 $artistName = $artist["name"];
+$navbar = renderNavbar();
+
 
 $html = <<<HTML
-<div class="container mt-2">
-    <h1> 
+    $navbar
+    <h2> 
         Artiste         
-    </h1>
+    </h2>
     $artistList
     $songList
     $albumList
-</div>
 HTML;
 
 echo new HTMLPage("Lowify - Artiste")

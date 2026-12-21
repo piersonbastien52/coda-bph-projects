@@ -111,22 +111,23 @@ foreach ($songs as $song) {
 }
 }
 
+$navbar = renderNavbar();
+
 
 $html = <<<HTML
-<div class="container mt-2">
-    <h1>Résultats pour « $safeSearch »</h1>
+    $navbar
+    <h2>Résultats pour « $safeSearch »</h2>
     <a href = "index.php">
         revenir à l'accueil
     </a>
-    <h2>Artistes</h2>
+    <h3>Artistes</h3>
     $searchArtist
 
-    <h2>Albums</h2>
+    <h3>Albums</h3>
     $searchAlbum
 
-    <h2>Chansons</h2>
+    <h3>Chansons</h3>
     $searchSong
-</div>
 HTML;
 
 echo new HTMLPage("Lowify - Recherche")

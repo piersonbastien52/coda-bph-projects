@@ -2,10 +2,16 @@
 
 session_start();
 
+if (isset($_SESSION["user_id"])) {
+    header("Location: index.php");
+    exit();
+}
+
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
+
 
 $db = null;
 try {
@@ -132,15 +138,18 @@ HTML;
 
 
 $html = <<<HTML
-<div class="container mt-2">
-    <h1>
+    <h2>
         Inscription
-    </h1>
+    </h2>
     <strong> 
         $errors 
     </strong>
+    <div>
     $inscriptionForm
-</div>
+    </div>
+    <a href = "login.php">
+        Vous avez déjà un compte ?
+    </a>
 HTML;
 
 echo new HTMLPage("Lowify - Inscription")

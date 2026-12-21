@@ -1,7 +1,5 @@
 <?php
 
-session_start(); 
-
 /**
  * Fonction de mise en page de la page d'un artiste
  * 
@@ -298,5 +296,48 @@ function renderSearchSongCard(array $songData): string
             Artiste : <a href="artist.php?id=$artistId">$artistName</a>
         </div>
     </div>
+    HTML;
+}
+
+
+function RenderNavBar() : string {
+
+    if (isset($_SESSION["user_id"])){
+    $email = htmlspecialchars($_SESSION["user_email"] ?? "");
+    
+        $account = <<<HTML
+        <span>$email</span>
+        <a href="logout.php">Déconnexion</a>
+HTML;
+    } else {
+        $account = <<<HTML
+        <a href="login.php">Connexion</a>
+        <a href="register.php">Inscription</a>
+HTML;
+    }
+
+    return <<<HTML
+    <nav aria-label="Navigation principale">
+        <div>
+            <a href="index.php">Lowify</a>
+
+            <div>
+                <a href="index.php">Accueil</a>
+                <a href="artists.php">Artistes</a>
+
+                <form action="search.php" method="get">
+                    <input
+                        type="search" name="query" placeholder="Rechercher"
+                        aria-label="Rechercher">
+                    <button type="submit">
+                        Rechercher
+                    </button>
+                </form>
+            </div>
+            <div>
+                $account
+            </div>
+        </div>
+    </nav>
     HTML;
 }

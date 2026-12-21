@@ -38,13 +38,15 @@ foreach ($artists as $artist) {
     $artistList .= renderArtistCard($artist);
 }
 
+$navbar = renderNavbar();
+
+
 $html = <<<HTML
-<div class="container mt-2">
-    <h1> 
+    $navbar
+    <h2> 
         Artistes         
-    </h1>
+    </h2>
     $artistList
-</div>
 HTML;
 
 echo new HTMLPage("Lowify - Artistes")

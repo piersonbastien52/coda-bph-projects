@@ -78,17 +78,12 @@ foreach ($albumsNote as $album){
     $displayTopAlbums .= topAlbums($album);
 }
 
+$navbar = renderNavbar();
+
 
 $html = <<<HTML
 <header>
-    <h1> 
-        Lowify         
-    </h1>
-    <form action = "search.php" method = "get"> 
-        <label for = "query">Rechercher</label>
-        <input type = "search" id = "query" name = "query" placeholder = "Artiste, album ou musique" />
-        <button type = "submit">Rechercher</button>
-    </form>
+    $navbar
 </header> 
 <main>
     

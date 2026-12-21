@@ -79,15 +79,15 @@ try {
 $albumList = "";
 $albumList .= renderAlbumList($album, $artist, $song);
 
+$navbar = renderNavbar();
 
 
 $html = <<<HTML
-<div class="container mt-2">
-    <h1> 
+    $navbar
+    <h2> 
         Album
-    </h1>
+    </h2>
     $albumList
-</div>
 HTML;
 
 echo new HTMLPage("Lowify - Album")
