@@ -28,7 +28,7 @@ $playlists = [];
 
 try{
     $playlists = $db->executeQuery(<<<SQL
-    SELECT p.id, p.name, count(ps.song_id) AS song_count, COALESCE(SUM(s.duration), 0) AS total_duration
+    SELECT p.id, p.name, COUNT(ps.song_id) AS song_count, COALESCE(SUM(s.duration), 0) AS total_duration
     FROM playlist p
     LEFT JOIN playlist_song ps 
     ON ps.playlist_id = p.id
@@ -37,7 +37,7 @@ try{
     WHERE p.user_id = :user_Id
     GROUP BY p.id, p.name
     ORDER BY p.created_at DESC
-    SQL, ["user_Id => $userId"]);
+    SQL, ["user_Id" => $userId]);
 } catch (PDOException $e) {
     handleError("Impossible de récupérer les playlists");
 }
