@@ -127,3 +127,20 @@ function validatePassword(string $password): array{
     }
     return $errors;
 }
+
+/**
+ * fonction pour afficher la durée de la playliste en heure:minute:seconde
+ * 
+ * @param mixed $duration
+ * 
+ * @return string
+ */
+function formaterDureePlaylist($duration): string
+{
+    $seconds = max(0, (int) ($duration ?? 0));
+    $hours = intdiv($seconds, 3600);
+    $minutes = intdiv($seconds % 3600, 60);
+    $remainingSeconds = $seconds % 60;
+
+    return sprintf('%02d:%02d:%02d', $hours, $minutes, $remainingSeconds);
+}

@@ -6,6 +6,7 @@ require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
+require_once "inc/auth.inc.php";
 
 
 $db = null;
@@ -75,10 +76,30 @@ try {
 }
 
 
+$isConnected = isset($_SESSION["user_id"]);
+$likedSongIds = [];
 
+if ($isConnected) {
+    try {
+        $likedRows = $db->executeQuery(<<<SQL
+        SELECT song_id
+        FROM song_like
+        WHERE user_id = :user_id
+        SQL, [
+            "user_id" => (int) $_SESSION["user_id"]
+        ]);
+
+        $likedSongIds = array_map(
+            "intval",
+            array_column($likedRows, "song_id")
+        );
+    } catch (PDOException $e) {
+        handleError("Impossible de récupérer les chansons likées");
+    }
+}
 $albumList = "";
-$albumList .= renderAlbumList($album, $artist, $song);
 
+$albumList = renderAlbumList($album, $artist, $song, $isConnected, $likedSongIds);
 $navbar = renderNavbar();
 
 

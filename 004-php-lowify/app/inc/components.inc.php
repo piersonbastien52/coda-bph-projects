@@ -93,7 +93,7 @@ function renderAlbumCard(array $albumData): string
  * 
  * @return string
  */
-function renderAlbumList(array $albumData, array $artistData, array $songData): string
+function renderAlbumList(array $albumData, array $artistData, array $songData, bool $isConnected = false, array $likedSongIds = []): string
 {
     $artistId = htmlspecialchars($artistData["id"]);
     $artistName = htmlspecialchars($artistData["name"]);
@@ -102,14 +102,34 @@ function renderAlbumList(array $albumData, array $artistData, array $songData): 
     $releaseDate = htmlspecialchars($albumData["release_date"]);
     $songList = "";
 foreach ($songData as $songsData) {
+    $songId = (int) $songsData["id"];
     $songName = htmlspecialchars($songsData["name"]);
     $songDuration = htmlspecialchars(formaterDuree($songsData["duration"]));
     $songNote = htmlspecialchars($songsData["note"]);
+
+    $likeButton = "";
+
+    if ($isConnected) {
+        $isLiked = in_array($songId, $likedSongIds, true);
+        $label = $isLiked ? "Ne plus liker" : "Liker";
+
+        $likeButton = <<<HTML
+        <form action="like_song.php" method="post">
+            <input type="hidden" name="song_id" value="$songId">
+            <button type="submit" class="btn btn-sm btn-outline-primary">
+                $label
+            </button>
+        </form>
+        HTML;
+    }
+
+    
     $songList .= <<<HTML
     <div>
         $songName
         $songDuration
         $songNote
+        $likeButton
     </div>
     HTML; 
 }
@@ -333,6 +353,14 @@ HTML;
                         Rechercher
                     </button>
                 </form>
+                <div> 
+                    <a href = "liked_songs.php">
+                        Mes chansons
+                    </a>
+                    <a href = "playlists.php">
+                        Mes Playlists
+                    </a>
+
             </div>
             <div>
                 $account

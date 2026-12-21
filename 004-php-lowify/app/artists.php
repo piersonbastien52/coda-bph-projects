@@ -1,14 +1,12 @@
 <?php
 
-session_start(); 
-
+session_start();
 
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
-
-
+require_once "inc/auth.inc.php";
 
 $db = null;
 try {
