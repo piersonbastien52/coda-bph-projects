@@ -34,7 +34,7 @@ $userId = (int) $_SESSION["user_id"];
 $playlists= [];
 try {
     $playlists = $db->executeQuery(<<<SQL
-    SELECT5 p.id, p.name, COUNT(ps.song_id) AS song_count, COALESCE(SUM(s.duration), 0) AS total_duration 
+    SELECT p.id, p.name, COUNT(ps.song_id) AS song_count, COALESCE(SUM(s.duration), 0) AS total_duration 
     FROM playlist p
     LEFT JOIN playlist_song ps 
     ON ps.playlist_id = p.id
