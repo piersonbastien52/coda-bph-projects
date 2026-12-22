@@ -15,6 +15,8 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
     exit;
 }
 
+verifyCsrfToken();
+
 $db = null;
 try {
     $db = new DatabaseManager(
@@ -28,21 +30,22 @@ try {
 }
 
 $name = $_POST["name"] ?? "";
-if (preg_match('/[^A-Za-z0-9]/', $name) !== o) {
-        handleError("Le nom de la playlist ne peux pas contenir de caractère spécial");
-}
+
 if (!is_string($name)){
     handleError("Nom de la playlist invalide");
 }
-if (iconv_strlen($name, "") > 255) {
+if (iconv_strlen($name, "UTF-8") > 255) {
     handleError("Nom de la playlist trop long");
 }
+if ($name === "") { 
+    handleError("La playlist doit avoir un nom");
+}
 
-$validName = htmlspecialchars($name);
+$validName = trim($name);
 $userId = (int) $_SESSION["user_id"];
 
 try {
-    $playlists = $db->executeQuery(<<<SQL
+    $playlists = $db->executeUpdate(<<<SQL
     INSERT INTO playlist (user_id, name)
     VALUES(:user_Id, :name)
     SQL, ["user_Id" => $userId, "name" => $validName]);

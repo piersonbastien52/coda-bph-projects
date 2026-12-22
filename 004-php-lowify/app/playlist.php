@@ -20,12 +20,12 @@ try {
     );
 
 } catch (PDOException $e) {
-    handleError("Impossible de se connecter à la base de données");
+    handleError("Impossible de se connecter à la base de données.");
 }
 
-$playlistId = htmlspecialchars($_GET["id"] ?? null);
+$playlistId = validateIntInput($_GET["id"] ?? null);
 
-if ($playlistId == null) {
+if ($playlistId == null || $playlistId <= 0) {
     handleError("Playlist introuvable.");
 }
 
@@ -45,10 +45,10 @@ try {
     GROUP BY p.id, p.name
     SQL, ["playlist_Id" => $playlistId, "user_Id" => $userId]);
 } catch (PDOException $e) {
-    handleError("Impossible de récupérer la playlist");
+    handleError("Impossible de récupérer la playlist.");
 }
 if (count($playlists) !== 1) {
-    handleError("Playlist introuvable");
+    handleError("Playlist introuvable.");
 }
 $playlist = $playlists[0];
 
@@ -62,10 +62,10 @@ try {
     INNER JOIN artist a
     ON a.id = s.artist_id
     WHERE ps.playlist_id = :playlist_Id 
-    ORDER BY ps.added_at ASC
+    ORDER BY ps.added_at ASC, s.id ASC
     SQL, ["playlist_Id" => $playlistId]);
 } catch (PDOException $e) {
-    handleError("Impossible de récupérer les chansons de la playlist");
+    handleError("Impossible de récupérer les chansons de la playlist.");
 }
 
 $songRows = "";
@@ -91,12 +91,16 @@ if (count($songs) === 0) {
 } else {
 $songList  = <<<HTML
 <div> 
-    <tr>
-        <th scope="col">Titre</th>
-        <th scope="col">Artiste</th>
-        <th scope="col">Durée</th>
-        <th scope="col">Note</th>
-    </tr>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Titre</th>
+                <th scope="col">Artiste</th>
+                <th scope="col">Durée</th>
+                <th scope="col">Note</th>
+            </tr>
+        </thead>
+    </table>
     <tbody>
         $songRows
     </tbody>

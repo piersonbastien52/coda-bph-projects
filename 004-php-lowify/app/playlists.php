@@ -47,14 +47,14 @@ $playlistRows = "";
 
 foreach ($playlists as $playlist) {
     $playlistId = (int) $playlist["id"];
-    $playlistName = htmlspecialchars($playlist["titre"]);
+    $playlistName = htmlspecialchars($playlist["name"]);
     $songCount = (int) $playlist["song_count"];
     $totalDuration = htmlspecialchars(formaterDureePlaylist($playlist["total_duration"]));
 
     $playlistRows .= <<<HTML
     <tr>
         <td>
-            <a hreft = "playlist.php?id=$playlistId">
+            <a href = "playlist.php?id=$playlistId">
                 $playlistName
             </a>
         </td>
@@ -73,7 +73,7 @@ if (count($playlists) === 0) {
             <thead>
                 <tr>
                     <th scope="col">Nom</th>
-                    <th scope="col">Chanson</th>
+                    <th scope="col">Chansons</th>
                     <th scope="col">Durée totale</th>
                 </tr>
             </thead>
@@ -87,6 +87,7 @@ if (count($playlists) === 0) {
 
 
 $navbar = renderNavbar();
+$csrf = csrfInput();
 
 $html = <<<HTML
 $navbar
@@ -98,9 +99,10 @@ $playlistsContent
     Créer une playlist
 </h2>
 <form action = "create_playlist.php" method = "POST">
+    $csrf
     <div>
         <label for ="playlist-name">
-            Nom de la palylist
+            Nom de la playlist
         </label>
         <input type = "text" id = "playlist-name" name = "name" required>
     </div>

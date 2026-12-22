@@ -27,7 +27,7 @@ if (true === is_null($artistId)) {
     handleError("Artiste introuvable");
 }
 
-// récupération de l'artite
+//Récupération de l'artite
 $artists = [];
 try {
     $artists = $db->executeQuery(<<<SQL
@@ -43,6 +43,7 @@ if (1 !== count($artists)) {
     handleError("Artiste introuvable");
 }
 
+//Récupérations des chansons
 $song = [];
 try {
     $song = $db->executeQuery(<<<SQL
@@ -57,6 +58,7 @@ try {
     handleError("Impossible de récupérer les chansons de l'artiste");
 }
 
+//Récupération des albums 
 $albums = [];
 try {
     $albums = $db->executeQuery(<<<SQL

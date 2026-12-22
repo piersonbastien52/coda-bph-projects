@@ -53,6 +53,8 @@ foreach ($existingLikes as $likes) {
     $album = htmlspecialchars($likes["album"]);
     $duree = htmlspecialchars(formaterDuree($likes["duration"]));
 
+    $csrf = csrfInput();
+
     $likedSongRows .= <<<HTML
     <tr>
         <td>$titre</td>
@@ -61,6 +63,7 @@ foreach ($existingLikes as $likes) {
         <td>$duree</td>
         <td>
             <form action="like_song.php" method="post">
+                $csrf
                 <input type="hidden" name="song_id" value="$songId">
                 <button type="submit">
                     Ne plus liker

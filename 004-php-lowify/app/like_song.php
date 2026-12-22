@@ -14,7 +14,9 @@ requireLogin();
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header('Location: index.php');
     exit();
-    }   
+}   
+
+verifyCsrfToken();
 
 $db = null;
 try {
@@ -34,7 +36,7 @@ if ($songId === null) {
     handleError("Chanson non trouvée");
 }
 
-// verification de la chanson existe dans la base de donnée
+//Vérification que la chanson existe dans la base de données
 $songs =[];
 try {
     $songs = $db->executeQuery(<<<SQL
@@ -52,7 +54,7 @@ if (count($songs) !== 1) {
 $userId = (int) $_SESSION["user_id"];
 
 
-//verification que le like existe dans la table
+//Vérification que le like existe dans la table
 $existingLikes = [];
 try {
     $existingLikes = $db->executeQuery(<<<SQL
@@ -67,7 +69,7 @@ try {
 try {
 if (count($existingLikes) > 0) {
 
-// retirer un like de la base de données 
+//Retirer un like de la base de données 
 try {
     $db->executeUpdate(<<<SQL
     DELETE FROM song_like
@@ -78,7 +80,7 @@ try {
     handleError("Erreur lors de la suppression du like");
 }
 } else {
-//ajouter un like à la base de données
+//Ajouter un like à la base de données
 try {
     $db->executeUpdate(<<<SQL
     INSERT INTO song_like (user_id, song_id)
@@ -92,6 +94,6 @@ try {
     handleError("Impossible de modifier le like");
 }
 
-$redirect = $_SERVER["HTTP_REFERER"] ?? "index.php";
-header("Location: " . $redirect);
+header("Location: index.php");
 exit;
+

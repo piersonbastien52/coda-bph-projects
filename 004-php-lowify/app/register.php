@@ -27,28 +27,28 @@ $password = "";
 $passwordConfirmation = "";
 $validEmail = "";
 
-//traitement des données uniquement sur le post 
+// Traitement des données uniquement sur le POST
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = $_POST["email"] ?? "";
     $password = $_POST["password"] ?? "";
     $passwordConfirmation = $_POST["confirmation-password"] ?? "";
 
-    //verification de l'adresse mail
+    //Vérification de l'adresse e-mail
     if (!is_string($email) || filter_var($email, FILTER_VALIDATE_EMAIL) === false || $email === "") {
         $errorLogin[] = "L'E-mail est invalide.";
     }
-    //verification de l'input des mot de passe 
+    //Vérification de la saisie des mots de passe 
     if (!is_string($password) || !is_string($passwordConfirmation)) {
     $password = "";
     $passwordConfirmation = "";
     $errorLogin[] = "Le mot de passe ou sa confirmation est invalide.";
     }
 
-    //vérification des champs mot de passe et confirmation
+    //Vérification des champs mot de passe et confirmation
     if ($password === "" || $passwordConfirmation === "") {
         $errorLogin[] = "Le mot de passe et sa confirmation sont obligatoires.";
     }
-    //deux mots de passe différents ne sont pas valide
+    //Deux mots de passe différents ne sont pas valides
     if  ($password !== $passwordConfirmation) { 
         $errorLogin[] = "Les deux mots de passe doivent correspondre.";
     }
@@ -82,7 +82,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $validEmail) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && count($errorLogin) === 0) {
-// hashage et stockage du nouvel utilisateur
+// Hashage et stockage du nouvel utilisateur
 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
     if ($hashedPassword === false) {
         $errorLogin[] = "Impossible de créer le compte.";

@@ -31,7 +31,7 @@ function renderArtistCard(array $artistData): string
 }
 
 /**
- * function de mise en page des musique d'un artiste
+ * Fonction de mise en page des musiques d'un artiste
  * 
  * @param array $songData
  * 
@@ -57,7 +57,7 @@ function renderSongCard(array $songData): string
 }
 
 /**
- * function de mise en page des albums d'un artiste
+ * Fonction de mise en page des albums d'un artiste
  * 
  * @param array $albumData
  * 
@@ -85,7 +85,7 @@ function renderAlbumCard(array $albumData): string
 }
 
 /**
- *  function de mise en page des albums de la page album
+ *  Fonction de mise en page des albums
  * 
  * @param array $albumData
  * @param array $artistData
@@ -113,8 +113,11 @@ foreach ($songData as $songsData) {
         $isLiked = in_array($songId, $likedSongIds, true);
         $label = $isLiked ? "Ne plus liker" : "Liker";
 
+        $csrf = csrfInput();
+
         $likeButton = <<<HTML
         <form action="like_song.php" method="post">
+            $csrf
             <input type="hidden" name="song_id" value="$songId">
             <button type="submit" class="btn btn-sm btn-outline-primary">
                 $label
@@ -149,7 +152,7 @@ HTML;
 }
 
 /**
- * fonction qui retourne en html les 5 artists avce le plus d'auditeurs 
+ * FOnction qui retourne les 5 artistes avec le plus d'auditeurs 
  * 
  * @param array $artistData
  * 
@@ -180,7 +183,7 @@ function topTrending(array $artistData): string{
 }
 
 /**
- * fonction qui retourne en html les sorties d'albums
+ * Fonction qui retourne les sorties d'albums
  * 
  * @param array $albumData
  * 
@@ -208,7 +211,7 @@ function topRelease(array $albumData):string {
 }
 
 /**
- * fonction qui retourne en html les albums avec le plus d'auditeurs 
+ * Fonction qui retourne les albums avec le plus d'auditeurs 
  * 
  * @param array $albumData
  * 
@@ -236,7 +239,7 @@ function topAlbums(array $albumData):string {
 }
 
 /**
- * function de mise en page de la recherche artiste
+ * Fonction de mise en page de recherche d'artistes
  * 
  * @param array $artistData
  * 
@@ -260,7 +263,7 @@ function RenderSearchArtistCard(array $artistData):string{
 }
 
 /**
- * function de mise en page de rechercher album
+ * Fonction de mise en page de recherche d'albums
  * 
  * @param array $albumData
  * 
@@ -288,7 +291,7 @@ return <<<HTML
 }
 
 /**
- * fonction de mise en page de recherche musique
+ * Fonction de mise en page de recherche musiques
  * 
  * @param array $songData
  * 
@@ -319,6 +322,11 @@ function renderSearchSongCard(array $songData): string
     HTML;
 }
 
+/**
+ * Fonction de mise en page de la barre de navigation
+ * 
+ * @return string
+ */
 
 function RenderNavBar() : string {
 

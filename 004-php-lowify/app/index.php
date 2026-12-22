@@ -20,6 +20,7 @@ try {
     handleError("Impossible de se connecter à la base de données");
 }
 
+//Récupération des artites 
 $artists = [];
 try {
     $artists = $db->executeQuery(<<<SQL
@@ -33,7 +34,7 @@ try {
 }
 
 
-//récupération des albums trié par ordre de sortie
+//Récupération des albums triés par ordre de sortie
 $albumsRelease = [];
 try {
     $albumsRelease = $db->executeQuery(<<<SQL
@@ -47,7 +48,7 @@ try {
 }
 
 
-//récupération des albums trié par la moyenne des notes des musiques 
+//Récupération des albums triés par la moyenne des notes des musiques 
 $albumsNote = [];
 try {
     $albumsNote = $db->executeQuery(<<<SQL

@@ -1,6 +1,6 @@
 <?php
 /**
- * function de gestion des erreurs
+ * Fonction de gestion des erreurs
 
  * @param string $message
  * 
@@ -13,7 +13,7 @@ function handleError(string $message): void
 }
 
 /**
- * vérifie et nettoie l'input d'un ID
+ * Fonction de vérification et nettoyage de l'input d'un ID
  * 
  * @param mixed $input
  * 
@@ -38,7 +38,7 @@ function validateIntInput(mixed $input): null|int
 }
 
 /**
- * fonction de formatage des chiffre 1000 -> 1k et 1 000 000 -> 1M
+ * Fonction de formatage des chiffre 1000 -> 1k et 1 000 000 -> 1M
  * 
  * @param int $listeners 
  * 
@@ -68,7 +68,7 @@ function formaterListeners(int $listeners): string
 
 
 /**
- * fonction qui permet de formater la durée passant de 260 s à 4:20
+ * Fonction de formatage de la durée de ss à mm:ss
  * 
  * @param mixed $duration
  * 
@@ -83,7 +83,7 @@ function formaterDuree($duration): string
 
 
 /**
- * formatage bnde l'année de sortie -> YYYY-MM-dd 00:00:00 -> YYYY
+ * Fonction de formatage d'une l'année de sortie -> YYYY-MM-dd 00:00:00 -> YYYY
  * 
  * @param string $release_date
  * 
@@ -100,7 +100,7 @@ function formaterAnneeSortie(?string $release_date): string
 
 
 /**
- * function de vérification de la solidité du mot de passe 
+ * Function de vérification de la solidité du mot de passe 
  * 
  * @param string $password
  * 
@@ -129,7 +129,7 @@ function validatePassword(string $password): array{
 }
 
 /**
- * fonction pour afficher la durée de la playliste en heure:minute:seconde
+ * Fonction de formatage de la durée d'une playlist
  * 
  * @param mixed $duration
  * 
@@ -143,4 +143,48 @@ function formaterDureePlaylist($duration): string
     $remainingSeconds = $seconds % 60;
 
     return sprintf('%02d:%02d:%02d', $hours, $minutes, $remainingSeconds);
+}
+
+/**
+ * Fonction de génération d'une token csrf
+ * 
+ * @return string
+ */
+
+function csrfToken(): string {
+    if (empty($_SESSION["csrf_token"])) {
+        $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+    }
+
+return $_SESSION["csrf_token"];
+}
+
+/**
+ * Fonction de stockage du token dans la page html
+ * 
+ * @return string
+ */
+function csrfInput(): string {
+    $token = htmlspecialchars(csrfToken(),);
+    return '<input type="hidden" name="csrf_token" value"' . $token .'">';
+}
+
+/** 
+ * Fonction de verification du token
+ * 
+ */
+
+function verifyCsrfToken(): void {
+
+    $expectedToken = $_SESSION["csrf_token"] ?? "";
+    $receivedToken = $_POST["csrf_token"] ??"";
+    
+    if (!is_string($expectedToken) ||
+    "" === $expectedToken ||
+    !is_string ($receivedToken) ||
+    !hash_equals($expectedToken, $receivedToken)
+    ) {
+        handleError("Token CSRF invalid");
+
+}
 }
