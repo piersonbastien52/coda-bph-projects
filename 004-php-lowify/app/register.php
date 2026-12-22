@@ -34,9 +34,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $passwordConfirmation = $_POST["confirmation-password"] ?? "";
 
     //Vérification de l'adresse e-mail
-    if (!is_string($email) || filter_var($email, FILTER_VALIDATE_EMAIL) === false || $email === "") {
+    if (!is_string($email)){
+        $errorLogin[] = "L'E_mail est invalide";
+    } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false || $email === "") {
         $errorLogin[] = "L'E-mail est invalide.";
     }
+    
     //Vérification de la saisie des mots de passe 
     if (!is_string($password) || !is_string($passwordConfirmation)) {
     $password = "";

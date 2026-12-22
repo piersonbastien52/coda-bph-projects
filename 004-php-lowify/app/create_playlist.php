@@ -29,7 +29,7 @@ try {
     handleError("Impossible de se connecter à la base de données");
 }
 
-$name = $_POST["name"] ?? "";
+$name = trim($_POST["name"] ?? "");
 
 if (!is_string($name)){
     handleError("Nom de la playlist invalide");
@@ -41,7 +41,7 @@ if ($name === "") {
     handleError("La playlist doit avoir un nom");
 }
 
-$validName = trim($name);
+$validName = $name;
 $userId = (int) $_SESSION["user_id"];
 
 try {

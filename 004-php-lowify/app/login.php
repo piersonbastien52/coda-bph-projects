@@ -36,6 +36,7 @@ $password = "";
 $errors = "";
 $email =$_POST["email"] ?? "";
 $password = $_POST["password"] ?? "";
+$validEmail = "";
 
 if (!is_string($email)) {
     $errorLogin[] = "l'email rentré est invalide";
@@ -44,9 +45,10 @@ if (!is_string($email)) {
     }
 if (!is_string($password)) {
     $errorLogin[] = "le mot de passe rentré est inavlide";
+    $password = "";
 }
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST" && count($errorLogin) === 0) {
 $users = [];
 try {
     $users = $db->executeQuery(<<<SQL
@@ -69,6 +71,9 @@ if ($user === null || password_verify($password, $user["password"]) === false) {
     $_SESSION["user_id"] = (int) $user["id"];
     $_SESSION["user_email"] = $user["email"];
     
+    session_regenerate_id(true);
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+
     header("Location: index.php");
     exit();
     }

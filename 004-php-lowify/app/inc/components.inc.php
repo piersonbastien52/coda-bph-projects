@@ -20,7 +20,7 @@ function renderArtistCard(array $artistData): string
     <div>
         <img src="$cover" alt="cover" />
         <div>
-            <a href = "/artist.php?id=$id">
+            <a href = "artist.php?id=$id">
             $name
             </a>
             $bio
@@ -168,16 +168,13 @@ function topTrending(array $artistData): string{
 
     return <<<HTML
     <div> 
-            <img src="$artistCover" alt="cover" />
+            <img src="$artistCover" alt="cover"/>
         <div>
             <a href = "artist.php?id=$artistId">
                 $artistName
             </a>
             $artistListeners
         </div>
-            <a href = "artists.php">
-                Tous les artistes
-            </a>
     </div>
     HTML;
 }
@@ -368,10 +365,10 @@ HTML;
                     <a href = "playlists.php">
                         Mes Playlists
                     </a>
-
-            </div>
+                </div>
             <div>
                 $account
+            </div>
             </div>
         </div>
     </nav>

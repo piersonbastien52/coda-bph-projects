@@ -42,7 +42,9 @@ try{
     handleError("Impossible de récupérer les playlists");
 }
 
-
+if (iconv_strlen($playlists["name"] > 255)){
+    handleError("Le nom de la playlist est trop long.");
+}
 $playlistRows = "";
 
 foreach ($playlists as $playlist) {
@@ -92,7 +94,7 @@ $csrf = csrfInput();
 $html = <<<HTML
 $navbar
 <h1> 
-    Mes palylists
+    Mes playlists
 </h1>
 $playlistsContent
 <h2>

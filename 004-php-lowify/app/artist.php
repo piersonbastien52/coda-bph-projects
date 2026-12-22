@@ -73,17 +73,10 @@ try {
 
 $artist = $artists[0];
 
-$artistList = "";
-foreach ($artists as $artist) {
-    $name = $artist["name"];
-    $artistList .= renderArtistCard($artist);
-}
-
+$artistList = renderArtistCard($artist);
 
 $songList = "";
 foreach ($song as $songs) {
-    $name = $songs["name"];
-    $note = $songs["note"];
     $songList .= renderSongCard($songs);
 }
 

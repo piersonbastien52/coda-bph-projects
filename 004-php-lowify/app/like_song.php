@@ -27,13 +27,13 @@ try {
     );
 
 } catch (PDOException $e) {
-    handleError("Impossible de se connecter à la base de données");
+    handleError("Impossible de se connecter à la base de données.");
 }
 
 // récupération et validation de l'id de la chanson
 $songId  = validateIntInput($_POST["song_id"] ?? null);
 if ($songId === null) {
-    handleError("Chanson non trouvée");
+    handleError("Chanson non trouvée.");
 }
 
 //Vérification que la chanson existe dans la base de données
@@ -45,10 +45,10 @@ try {
     WHERE id = :song_Id 
     SQL, ["song_Id" => $songId]);
 } catch (PDOException $e) {
-    handleError("Chanson non trouvée");
+    handleError("Chanson non trouvée.");
 }
 if (count($songs) !== 1) {
-    handleError("Chanson non trouvée");
+    handleError("Chanson non trouvée.");
 }
 
 $userId = (int) $_SESSION["user_id"];
@@ -64,7 +64,7 @@ try {
     AND song_id = :song_Id  
     SQL, ["user_Id" => $userId, "song_Id" => $songId]);
 } catch (PDOException $e) {
-    handleError("Vous n'avez pas liké de chanson");
+    handleError("Impossible de récupérer les chansons likées.");
 }
 try {
 if (count($existingLikes) > 0) {
@@ -77,7 +77,7 @@ try {
     AND song_id = :song_Id
     SQL, ["user_Id" => $userId, "song_Id" => $songId]);
 } catch (PDOException $e) {
-    handleError("Erreur lors de la suppression du like");
+    handleError("Erreur lors de la suppression du like.");
 }
 } else {
 //Ajouter un like à la base de données
@@ -87,11 +87,11 @@ try {
     VALUES (:user_Id, :song_Id)
     SQL, ["user_Id" => $userId, "song_Id" => $songId]);
 } catch (PDOException $e) {
-    handleError("Erreur lors du like");
+    handleError("Erreur lors du like.");
 }
 }
 } catch (PDOException $e) {
-    handleError("Impossible de modifier le like");
+    handleError("Impossible de modifier le like.");
 }
 
 header("Location: index.php");

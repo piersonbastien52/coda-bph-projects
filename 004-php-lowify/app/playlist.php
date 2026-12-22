@@ -100,10 +100,10 @@ $songList  = <<<HTML
                 <th scope="col">Note</th>
             </tr>
         </thead>
+        <tbody>
+            $songRows
+        </tbody>
     </table>
-    <tbody>
-        $songRows
-    </tbody>
 </div>
 HTML;
 }

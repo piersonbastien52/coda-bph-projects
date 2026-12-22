@@ -22,12 +22,19 @@ try {
 // récupréation des paramètres query de recherche, gestion d'erreur
 $search = "";
 $search = $_GET["query"] ?? "";
-if (!is_string ($search) || trim($search) === "") {
+
+$search ==  trim ($search);
+
+if (!is_string ($search)) {
     header("Location: index.php");
     exit;
 }
+if (iconv_strlen($search,"") > 255) {
+    handleError("La recherche est trop longue.")
+}
+
 if (preg_match('/^[\p{L}\p{N} ]+$/u', $search) !== 1) {
-    handleError("La recherche ne doit contenir que des lettres, des chiffres et des espaces");
+    handleError("La recherche ne doit contenir que des lettres, des chiffres et des espaces.");
 }
 $safeSearch = htmlspecialchars($search);
 

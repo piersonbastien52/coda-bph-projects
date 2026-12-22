@@ -166,7 +166,7 @@ return $_SESSION["csrf_token"];
  */
 function csrfInput(): string {
     $token = htmlspecialchars(csrfToken(),);
-    return '<input type="hidden" name="csrf_token" value"' . $token .'">';
+    return '<input type="hidden" name="csrf_token" value = "' . $token .'">';
 }
 
 /** 
@@ -185,6 +185,5 @@ function verifyCsrfToken(): void {
     !hash_equals($expectedToken, $receivedToken)
     ) {
         handleError("Token CSRF invalid");
-
 }
 }

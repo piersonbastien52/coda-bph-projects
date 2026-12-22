@@ -52,7 +52,7 @@ try {
 $albumsNote = [];
 try {
     $albumsNote = $db->executeQuery(<<<SQL
-    SELECT a.id, a.name, a.cover, round((SELECT AVG(note) FROM song WHERE album_id =a.id), 1) AS moyenne
+    SELECT a.id, a.name, a.cover, COALESCE(round((SELECT AVG(note) FROM song WHERE album_id =a.id), 1)) AS moyenne
     FROM album a 
     ORDER BY moyenne DESC 
     LIMIT 5
@@ -92,6 +92,9 @@ $html = <<<HTML
     </h2>
         <div>
             $displayTopArtist
+            <a href = "artists.php">
+                Tous les artistes
+            </a>
         </div>
     <h2>
         Top sorties
