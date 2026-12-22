@@ -41,18 +41,20 @@ try {
     ORDER BY liked_at DESC
     SQL, ["user_Id" => $userId]);
 } catch (PDOException $e) {
-    handleError("Impossible de récupérer les chansons likées.");
+    handleError("Impossible de récupérer les chansons likées");
 }
 
 $likedSongRows = "";
 
 foreach ($existingLikes as $likes) {
-    $songId = (int) $likes["id"];
+    $songId = htmlspecialchars($likes["id"]);
     $titre = htmlspecialchars($likes["titre"]);
     $artist = htmlspecialchars($likes["artist"]);
     $album = htmlspecialchars($likes["album"]);
     $duree = htmlspecialchars(formaterDuree($likes["duration"]));
 
+
+    $addToPlaylist = '<a href = "add_to_playlist.php?id=' . $songId . '">Ajouter à une playlist</a>';
     $csrf = csrfInput();
 
     $likedSongRows .= <<<HTML
@@ -69,6 +71,7 @@ foreach ($existingLikes as $likes) {
                     Ne plus liker
                 </button>
             </form>
+            $addToPlaylist
         </td>
     </tr>
     HTML;

@@ -10,6 +10,17 @@ require_once "inc/auth.inc.php";
 
 requireLogin();
 
+if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
+    header("Location: index.php");
+    exit();
+}
+verifyCsrfToken();
+
+$playlistId = validateIntInput($_POST["playlist_id"] ?? null);
+
+if ($playlistId === null || $playlistId <= 0) {
+    handleError("Playlist introuvable");
+}
 
 $db = null;
 try {
@@ -20,5 +31,37 @@ try {
     );
 
 } catch (PDOException $e) {
-    handleError("Impossible de se connecter à la base de données");
+    handleError("Impossible de se connecter à la base de données.");
 }
+
+$userId =validateIntInput($_SESSION["user_id"]);
+
+$playlists =[];
+try {
+    $playlists= $db->executeQuery(<<<SQL
+        SELECT id
+        FROM playlist
+        WHERE id = :playlist_Id
+        AND user_id = :user_Id
+        SQL, ["playlist_Id" => $playlistId, "user_Id" => $userId]);
+} catch (PDOException $e) {
+    handleError("Playlist introuvable");
+}
+
+if (count($playlists) !== 1) {
+    handleError("Playlist introuvable");
+}
+
+try {
+    $db->executeUpdate(<<<SQL
+        DELETE 
+        FROM playlist
+        WHERE id = :playlist_Id
+        AND user_id = :user_Id
+        SQL, ["playlist_Id" => $playlistId, "user_Id" => $userId]);
+} catch (PDOException $e) {
+    handleError("Playlist introuvable");
+}
+
+header("Location: playlists.php");
+exit;

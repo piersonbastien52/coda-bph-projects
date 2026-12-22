@@ -34,16 +34,23 @@ function renderArtistCard(array $artistData): string
  * Fonction de mise en page des musiques d'un artiste
  * 
  * @param array $songData
+ * @param bool $isConnected
  * 
  * @return string
  */
 
-function renderSongCard(array $songData): string
+function renderSongCard(array $songData, bool $isConnected = false): string
 {
+    $songId = htmlspecialchars($songData["id"]);
     $songName = htmlspecialchars($songData["name"]);
     $songDuration = htmlspecialchars(formaterDuree($songData["duration"]));
     $songNote = htmlspecialchars($songData["note"]);
     $cover = htmlspecialchars($songData["cover"]);
+
+    $addToPlaylist = "";
+    if ($isConnected) {
+        $addToPlaylist = '<a href = "add_to_playlist.php?id=' . $songId . '">Ajouter à une playlist</a>';
+    }
     return <<<HTML
     <div>
         <img src="$cover" alt="cover" />
@@ -51,6 +58,7 @@ function renderSongCard(array $songData): string
             $songName 
             $songDuration 
             $songNote
+            $addToPlaylist
         </div>
     </div>
     HTML;
@@ -90,6 +98,8 @@ function renderAlbumCard(array $albumData): string
  * @param array $albumData
  * @param array $artistData
  * @param array $songData
+ * @param bool $isConnected
+ * @param array $likeSongIds 
  * 
  * @return string
  */
@@ -108,13 +118,15 @@ foreach ($songData as $songsData) {
     $songNote = htmlspecialchars($songsData["note"]);
 
     $likeButton = "";
+    $addToPlaylist = "";
 
     if ($isConnected) {
+        $addToPlaylist = '<a href = "add_to_playlist.php?id=' . $songId . '">Ajouter à une playlist</a>';
         $isLiked = in_array($songId, $likedSongIds, true);
         $label = $isLiked ? "Ne plus liker" : "Liker";
 
         $csrf = csrfInput();
-
+    
         $likeButton = <<<HTML
         <form action="like_song.php" method="post">
             $csrf
@@ -124,6 +136,7 @@ foreach ($songData as $songsData) {
             </button>
         </form>
         HTML;
+        
     }
 
     
@@ -133,6 +146,7 @@ foreach ($songData as $songsData) {
         $songDuration
         $songNote
         $likeButton
+        $addToPlaylist
     </div>
     HTML; 
 }
@@ -294,8 +308,9 @@ return <<<HTML
  * 
  * @return string
  */
-function renderSearchSongCard(array $songData): string
+function renderSearchSongCard(array $songData, bool $isConnected = false): string
 {
+    $songId = htmlspecialchars($songData["id"]);
     $songName = htmlspecialchars($songData["song_name"]);
     $songDuration = htmlspecialchars(formaterDuree($songData["duration"]));
     $songNote = htmlspecialchars($songData["note"]);
@@ -303,6 +318,11 @@ function renderSearchSongCard(array $songData): string
     $albumName = htmlspecialchars($songData["album_name"]);
     $artistId = htmlspecialchars($songData["artist_id"]);
     $artistName = htmlspecialchars($songData["artist_name"]);
+    $addToPlaylist= "";
+
+    if ($isConnected) {
+        $addToPlaylist = '<a href = "add_to_playlist.php?id=' . $songId . '">Ajouter à une playlist</a>';
+    }
 
     return <<<HTML
     <div>
@@ -310,11 +330,16 @@ function renderSearchSongCard(array $songData): string
         <div>$songDuration</div>
         <div>$songNote</div>
         <div>
-            Album : <a href="album.php?id=$albumId">$albumName</a>
+            Album : <a href="album.php?id=$albumId">
+                $albumName
+            </a>
         </div>
         <div>
-            Artiste : <a href="artist.php?id=$artistId">$artistName</a>
+            Artiste : <a href="artist.php?id=$artistId">
+                $artistName
+            </a>
         </div>
+        $addToPlaylist
     </div>
     HTML;
 }

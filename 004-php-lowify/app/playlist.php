@@ -20,13 +20,15 @@ try {
     );
 
 } catch (PDOException $e) {
-    handleError("Impossible de se connecter à la base de données.");
+    handleError("Impossible de se connecter à la base de données");
 }
 
 $playlistId = validateIntInput($_GET["id"] ?? null);
 
+$csrf = csrfInput();
+
 if ($playlistId == null || $playlistId <= 0) {
-    handleError("Playlist introuvable.");
+    handleError("Playlist introuvable");
 }
 
 $userId = (int) $_SESSION["user_id"];
@@ -45,10 +47,10 @@ try {
     GROUP BY p.id, p.name
     SQL, ["playlist_Id" => $playlistId, "user_Id" => $userId]);
 } catch (PDOException $e) {
-    handleError("Impossible de récupérer la playlist.");
+    handleError("Impossible de récupérer la playlist");
 }
 if (count($playlists) !== 1) {
-    handleError("Playlist introuvable.");
+    handleError("Playlist introuvable");
 }
 $playlist = $playlists[0];
 
@@ -65,12 +67,13 @@ try {
     ORDER BY ps.added_at ASC, s.id ASC
     SQL, ["playlist_Id" => $playlistId]);
 } catch (PDOException $e) {
-    handleError("Impossible de récupérer les chansons de la playlist.");
+    handleError("Impossible de récupérer les chansons de la playlist");
 }
 
 $songRows = "";
 
 foreach ($songs as $song) {
+    $songId = htmlspecialchars($song["id"]);
     $songName = htmlspecialchars($song["name"]);
     $artistName = htmlspecialchars($song["artist"]);
     $songDuree = htmlspecialchars(formaterDuree($song["duration"]));
@@ -78,26 +81,55 @@ foreach ($songs as $song) {
 
     $songRows .= <<<HTML
     <tr>
-        <td>$songName</td>
-        <td>$artistName</td>
-        <td>$songDuree</td>
-        <td>$songNote</td>
+        <td>
+            $songName
+        </td>
+        <td>
+            $artistName
+        </td>
+        <td>
+            $songDuree
+        </td>
+        <td>
+            $songNote
+        </td>
+        <td> 
+            <form action = "remove_from_playlist.php" method = "POST">
+                $csrf
+                <input type = "hidden" name = "playlist_id" value = "$playlistId">
+                <input type = "hidden" name = "song_id" value = "$songId">
+                <button type = "submit">
+                    Retirer
+                </button>
+            </form>
+        </td>
     </tr>
     HTML;
 } 
 
 if (count($songs) === 0) {
-    $songList  = "<p>Aucune chanson dans cette playlist.</p>";
+    $songList  = "<p>Aucune chanson dans cette playlist</p>";
 } else {
 $songList  = <<<HTML
 <div> 
     <table>
         <thead>
             <tr>
-                <th scope="col">Titre</th>
-                <th scope="col">Artiste</th>
-                <th scope="col">Durée</th>
-                <th scope="col">Note</th>
+                <th scope="col">
+                    Action
+                </th>
+                <th scope="col">
+                    Titre
+                </th>
+                <th scope="col">
+                    Artiste
+                </th>
+                <th scope="col">
+                    Durée
+                </th>
+                <th scope="col">
+                    Note
+                </th>
             </tr>
         </thead>
         <tbody>
@@ -126,6 +158,13 @@ $navbar
         Durée totale : $totalDuration
     </p>
     $songList
+    <form action = "delete_playlist.php" method = "POST">
+                $csrf
+                <input type = "hidden" name = "playlist_id" value = "$playlistId">
+                <button type = "submit">
+                    Supprimer de la playlist
+                </button>
+            </form>
     <a href = "playlists.php">
         Retour aux playlists
     </a>

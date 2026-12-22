@@ -20,7 +20,7 @@ try {
     handleError("Impossible de se connecter à la base de données");
 }
 
-
+$isConnected = isset($_SESSION["user_id"]);
 $artistId = validateIntInput($_GET["id"] ?? null);
 
 if (true === is_null($artistId)) {
@@ -77,7 +77,7 @@ $artistList = renderArtistCard($artist);
 
 $songList = "";
 foreach ($song as $songs) {
-    $songList .= renderSongCard($songs);
+    $songList .= renderSongCard($songs, $isConnected);
 }
 
 $albumList = "";
@@ -85,7 +85,6 @@ foreach ($albums as $album) {
     $albumList .= renderAlbumCard($album);
 }
 
-$artistName = $artist["name"];
 $navbar = renderNavbar();
 
 

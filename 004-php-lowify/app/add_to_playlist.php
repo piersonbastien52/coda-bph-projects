@@ -20,10 +20,11 @@ try {
     );
 
 } catch (PDOException $e) {
-    handleError("Impossible de se connecter à la base de données.");
+    handleError("Impossible de se connecter à la base de données");
 }
 
-if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
+$userId = (int) $_SESSION["user_id"];
+if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
 
     verifyCsrfToken();
 
@@ -32,11 +33,11 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
     $playlistId = validateIntInput($_POST["playlist_id"] ?? null);
 
     if ($songId === null || $songId <= 0 ) {
-        handleError("Chanson non trouvée.");
+        handleError("Chanson non trouvée");
     }
 
     if ($playlistId === null || $playlistId <= 0 ) {
-        handleError("Playlist non trouvée.");
+        handleError("Playlist non trouvée");
     }
 
     //Vérification de la chanson dans la base de données
@@ -48,7 +49,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
         WHERE id = :song_Id
         SQL, ["song_Id" => $songId]);
     } catch (PDOException $e) {
-        handleError("Chanson non trouvée.");
+        handleError("Chanson non trouvée");
     }
     if (count($songs) !== 1) {
         handleError("Chanson non trouvée");
@@ -61,9 +62,10 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
         SELECT id 
         FROM playlist
         WHERE id = :playlist_Id
-        SQL, ["playlist_Id" => $playlistId]);
+        AND user_Id = :user_Id
+        SQL, ["user_Id" => $userId, "playlist_Id" => $playlistId]);
     } catch (PDOException $e) {
-        handleError("Playlist non trouvée.");
+        handleError("Playlist non trouvée");
     }
     if (count($playlists) !== 1) {
         handleError("Playlist non trouvée");
@@ -79,20 +81,20 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
         AND song_id = :song_Id
         SQL, ["song_Id" => $songId, "playlist_Id" => $playlistId]);
     } catch (PDOException $e) {
-        handleError("Impossible de Vérifier l'état de la playlist.");
+        handleError("Impossible de Vérifier l'état de la playlist");
     }
     if (count($inPlaylist) > 0) {
-        handleError("Cette chanson est déjà dans la playlist.");
+        handleError("Cette chanson est déjà dans la playlist");
     }
 
     //insertion de la chanson dans la base de données 
     try {
         $db->executeUpdate(<<<SQL
-        INSERT INTO playlist_song (paylist_id, song_id)
-        VALUES (:playlist_Id, song_Id)
+        INSERT INTO playlist_song (playlist_id, song_id)
+        VALUES (:playlist_Id, :song_Id)
         SQL, ["song_Id" => $songId, "playlist_Id" => $playlistId]);
     } catch (PDOException $e) {
-        handleError("Impossible d'ajouter la chanson à la playlist.");
+        handleError("Impossible d'ajouter la chanson à la playlist");
     }
 
     header("Location: playlist.php?id=" . $playlistId);
@@ -102,7 +104,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
 $songId = validateIntInput($_GET["id"] ?? null);
 
 if ($songId === null || $songId <= 0) {
-    handleError("Chanson non trouvée.");
+    handleError("Chanson non trouvée");
 }
 
 //Vérification de la chansons dans la base de données 
@@ -114,11 +116,11 @@ try {
     WHERE id = :song_Id
     SQL, ["song_Id"=> $songId]);
 } catch (PDOException $e) {
-    handleError("Chanson non trouvée.");
+    handleError("Chanson non trouvée");
 }
 
 if (count($songs) !== 1) {
-    handleError("Chanson non trouvée.");
+    handleError("Chanson non trouvée");
 }
 
 $song = $songs[0];
@@ -133,53 +135,55 @@ try {
     ORDER BY created_at DESC
     SQL, ["user_Id" => $userId]);
 } catch (PDOException $e) {
-    handleError("Impossible de récuprérer les playlists.");
+    handleError("Impossible de récupérer les playlists");
 }
 
 $songId = (int) $song["id"];
 $songName = htmlspecialchars($song["name"]);
 
 //Cas où l'utilisateur n'a pas de playlist 
+if (count($playlists) === 0) {
 $form = <<<HTML
 <p>
-    Vous n'avez pas encore de playlist.
+    Vous n'avez pas encore de playlist
 </p>
 <a 
     href ="playlists.php">Créer une playlist ici
 </a>
 HTML;
+} else {
+    // Cas où l'utilisateur a plusieurs playlist
+    $selectPlaylist = "";
 
-// Cas où l'utilisateur a plusieurs playlist
-$selectPlaylist = "";
+    foreach ($playlists as $playlist) {
+        $playlistId = validateIntInput($playlist["id"]);
+        $playlistName = htmlspecialchars($playlist["name"]);
 
-foreach ($playlists as $playlist) {
-    $playlistId = validateIntInput($playlist["id"]);
-    $playlistName = htmlspecialchars($playlist["name"]);
+        $selectPlaylist .= <<<HTML
+        <option value = "$playlistId">
+            $playlistName
+        </option>
+        HTML;
+    }
 
-    $selectPlaylist .= <<<HTML
-    <option value = "$playlistId">
-        $playlistName
-    </option>
+    $csrf = csrfInput();
+
+    $form = <<<HTML
+    <form action = "add_to_playlist.php" method = "POST">
+        $csrf
+        <input type = "hidden" name = "song_id"  value = "$songId">
+        <label for = "playlist_id">
+            Playlist : 
+        </label>
+        <select id = "playlist_id" name = "playlist_id" required>
+            $selectPlaylist
+        </select>
+        <button type = "submit">
+            Ajouter
+        </button>
+    </form>
     HTML;
 }
-
-$csrf = csrfInput();
-
-$form = <<<HTML
-<form action = "add_to_playlist.php" method = "POST">
-    $csrf
-    <input type = "hidden" name = "song_id"  value = "$songId">
-    <label for = "playlist_id">
-        Playlist : 
-    </label>
-    <select id = "playlist_id" name = "playlist_id" required>
-        $selectPlaylist
-    </select>
-    <button type = "submit">
-        Ajouter
-    </button>
-</form>
-HTML;
 
 $navbar = RenderNavBar();
 

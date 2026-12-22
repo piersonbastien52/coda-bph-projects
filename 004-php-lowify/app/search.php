@@ -19,18 +19,18 @@ try {
     handleError("Impossible de se connecter à la base de données");
 }
 
+$isConnected = isset($_SESSION["user_id"]);
+
 // récupréation des paramètres query de recherche, gestion d'erreur
 $search = "";
 $search = $_GET["query"] ?? "";
-
-$search ==  trim ($search);
 
 if (!is_string ($search)) {
     header("Location: index.php");
     exit;
 }
 if (iconv_strlen($search,"") > 255) {
-    handleError("La recherche est trop longue.")
+    handleError("La recherche est trop longue.");
 }
 
 if (preg_match('/^[\p{L}\p{N} ]+$/u', $search) !== 1) {
@@ -113,7 +113,7 @@ if (0 === count($songs)) {
     $searchSong = "<p>Aucune musique trouvée.</p>";
 } else {
 foreach ($songs as $song) {
-    $searchSong .= RenderSearchSongCard($song);
+    $searchSong .= RenderSearchSongCard($song, $isConnected);
 }
 }
 

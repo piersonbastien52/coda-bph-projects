@@ -32,7 +32,6 @@ try {
 
 $artistList = "";
 foreach ($artists as $artist) {
-    $name = $artist["name"];
     $artistList .= renderArtistCard($artist);
 }
 

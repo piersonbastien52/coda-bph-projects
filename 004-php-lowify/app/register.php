@@ -94,11 +94,7 @@ $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
             $inputDb = $db->executeUpdate(<<<SQL
             INSERT INTO user (email, password)
             VALUES (:email, :password)
-            SQL, [
-                "email" => $validEmail,
-                "password" => $hashedPassword
-            ]);
-            
+            SQL, ["email" => $validEmail, "password" => $hashedPassword]);
             if ($inputDb === 1) {
                 header("Location: login.php?registered=1");
                 exit();
@@ -120,8 +116,11 @@ if (count($errorLogin) > 0) {
     $errors .= "</ul>";
 }
 
-
+$emailStore = "";
+if (is_string($email)){
 $emailStore = htmlspecialchars($email);
+}
+
 // formulaire d'inscription
 $inscriptionForm = <<<HTML
 <form action="register.php" method="POST">
